@@ -11,7 +11,7 @@ org.apache.kafka:connect-api:jar:0.10.1.0-SNAPSHOT in confluent (http://packages
 During development of the JDBC connector we sometimes use a SNAPSHOT version of Kafka in order to build and test against new features. If you want to build a development version, you may need to build and install these dependencies to your local Maven repository in order to build the connector:
 
 * Common - clone https://github.com/confluentinc/common and build with `mvn install`
-* Kafka - clone https://github.com/apache/kafka/ and build with `./gradlew installAll`
+* Kafka - clone https://github.com/confluentinc/kafka.git and build with `./gradlew installAll`
 
 ##### Out of Memory errors
 * MySQL Source
