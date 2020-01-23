@@ -13,9 +13,8 @@ During development of the JDBC connector we sometimes use a SNAPSHOT version of 
 * Kafka - clone https://github.com/confluentinc/kafka.git and build with `./gradlew installAll`
 * Common - clone https://github.com/confluentinc/common and build with `mvn install`
 
-##### Out of Memory errors
-* MySQL Source
- * Attach to your JDBC connection string the following settings: `&useCursorFetch=true&defaultFetchSize=####`
-* PostgreSQL Source
-* Attach to your JDBC connection string the following settings:
- * See current issue: [Issue 34](https://github.com/confluentinc/kafka-connect-jdbc/issues/34)
+##### Out of Memory Errors
+The connector sets the JDBC fetch size to be equal to `batch.max.rows`. This provides a [hint](https://docs.oracle.com/javase/8/docs/api/java/sql/Statement.html#setFetchSize-int-) to the JDBC driver as to the number of rows to fetch. However, in practice, drivers may require this option to be set in conjunction with other settings to properly stream results and avoid OOM. Here are some dialects and configuration required gathered from [Issue 34](https://github.com/confluentinc/kafka-connect-jdbc/issues/34):
+* MySQL: Attach to your JDBC connection string the parameter: `?useCursorFetch=true`
+* PostgreSQL: Should work out of the box
+* MS SQL: Attach to connection string the parameter: `;selectMethod=cursor`
