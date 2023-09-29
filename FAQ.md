@@ -18,3 +18,6 @@ The connector sets the JDBC fetch size to be equal to `batch.max.rows`. This pro
 * MySQL: Attach to your JDBC connection string the parameter: `?useCursorFetch=true`
 * PostgreSQL: Should work out of the box
 * MS SQL: Attach to connection string the parameter: `;selectMethod=cursor`
+
+##### Cannot run tests/most tests failing
+Make sure to use Java 11 to compile and run tests, otherwise get errors like `java.base does not "opens java.lang" to unnamed module`
