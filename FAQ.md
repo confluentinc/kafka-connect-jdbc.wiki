@@ -21,3 +21,22 @@ The connector sets the JDBC fetch size to be equal to `batch.max.rows`. This pro
 
 ##### Cannot run tests/most tests failing
 Make sure to use Java 11 to compile and run tests, otherwise get errors like `java.base does not "opens java.lang" to unnamed module`
+
+##### Unexpected test failure(s). I'm using Windows
+Running under WSL2 with source repository on Windows `C` drive mounted into the WSL via `/mnt/c`, 100% of the time, specific test will fail unexpectedly (it passes on Linux):
+
+```
+[ERROR] Failures:
+[ERROR]   JdbcSourceConnectorTest.testStartStop:148
+  Unexpected method calls:
+    CachedConnectionProvider.close()
+```
+
+Speculate the cause could be due to either [very slow host filesystem access](https://github.com/microsoft/WSL/issues/4197) with the 9P server which is at least 10x slower then normal EXT4 access or some unimplemented filesystem attribute.
+
+The only fix seems to be to move the source code under test into the WSL2 filesystem. This causes all tests to pass but means you now have "files you care about" inside of the WSL2 filesystem.
+
+##### How to run tests?
+
+* Unit tests: `mvn test`
+* Integration tests: `mvn integration-test`
